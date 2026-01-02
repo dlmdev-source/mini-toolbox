@@ -5,6 +5,11 @@ from datetime import datetime
 from sys import argv
 
 def main():
+    # Add a flag to print verison information
+    if (len(argv) > 1 and argv[1] == "--version"):
+        print("Mini-toolbox version 1.0.0")
+        sys.exit(0)
+
     # Print a welcome message
     print("Mini-toolbox is running...");
     
@@ -19,9 +24,6 @@ def main():
     # Print information about the project
     name_project = "Mini-toolbox"
     version = "1.0.0"  
-
-    if sys.argv[1] == "--version":
-        print(f"\n{name_project} - version {version}");
 
 if __name__ == "__main__":
     main();
