@@ -5,26 +5,36 @@ from datetime import datetime
 from sys import argv
 
 def main():
-    # Add a flag to print verison information
-    if (len(argv) > 1 and argv[1] == "--version"):
-        print("Mini-toolbox version 1.0.0")
-        sys.exit(0)
-
-    # Print a welcome message
-    print("Mini-toolbox is running...");
-    
-    # Print you're pseudo
-    pseudo = "dlmdev-source"
-    print(f"You're pseudo is set to {pseudo}");
-
-    # Print curent date and time
-    now = datetime.now();
-    print(f"You're current date and time is: {now}");
-
     # Print information about the project
     name_project = "Mini-toolbox"
     version = "1.0.0"  
 
+    # Add conditional handling for command-line arguments
+    if len(argv) > 1:
+        if argv[1] == "--help":
+            print(f"{name_project} - A simple toolbox project")
+            print("Usage: python3 main.py [options]")
+            print("--help: Show this help message")
+            print("--version: Show version information")
+            sys.exit(0)
+        elif argv[1] == "--version":
+            print(f"{name_project} version {version}")
+            sys.exit(0)
+        else:
+            print(f"Invalid option. Use --help to see available options.")
+            sys.exit(1)
+
+    # Print a welcome message
+    print("Mini-toolbox is running...")
+    
+    # Print your pseudo
+    pseudo = "dlmdev-source"
+    print(f"Your pseudo is set to {pseudo}")
+
+    # Print current date and time
+    now = datetime.now();
+    print(f"Your current date and time is: {now}")
+
 if __name__ == "__main__":
-    main();
+    main()
 
