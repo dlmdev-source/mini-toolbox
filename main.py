@@ -32,8 +32,10 @@ def main():
     print(f"Your pseudo is set to {pseudo}")
 
     # Print current date and time
-    now = datetime.now();
+    now = datetime.now()
     print(f"Your current date and time is: {now}")
+    
+    sys.exit(0)
 
 if __name__ == "__main__":
     main()
