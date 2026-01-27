@@ -1,14 +1,13 @@
 import os
 import sys
 from datetime import datetime
-
 from sys import argv
 
-def main():
-    # Print information about the project
-    name_project = "Mini-toolbox"
-    version = "1.0.0"  
+# Print information about the project
+name_project = "Mini-toolbox"
+version = "1.0.0"  
 
+def cliArguments():
     # Add conditional handling for command-line arguments
     if len(argv) > 1:
         if argv[1] == "--help":
@@ -24,9 +23,12 @@ def main():
             print(f"Invalid option. Use --help to see available options.")
             sys.exit(1)
 
+def main():
+    cliArguments()
+
     # Print a welcome message
     print("Mini-toolbox is running...")
-    
+
     # Print your pseudo
     pseudo = "dlmdev-source"
     print(f"Your pseudo is set to {pseudo}")
