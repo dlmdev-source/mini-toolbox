@@ -12,6 +12,10 @@ Run the application with:
 ```bash
 python3 main.py
 ```
+or make it executable and run:
+```bash
+./main.py
+```
 
 ### Options
 - `--help`: Show help message
