@@ -18,32 +18,42 @@ def cliArguments():
             return "INVALID"
     return "DEFAULT"
 
+def printProjectVersion():
+    print(f"{name_project} version {version}")
+
+def printProjectHelp():
+    print(f"{name_project} - A simple toolbox project")
+    print("Usage: python3 main.py [options]")
+    print("--help: Show this help message")
+    print("--version: Show version information")
+
+def printInvalidOption():
+    print("Invalid option provided. Use --help to see available options.")
+
+def programContinue():
+    # Continue the program
+    print("Mini-toolbox is running...")
+    pseudo = "dlmdev-source"
+
+    print(f"Your pseudo is set to {pseudo}")
+    now = datetime.now()
+
+    print(f"Your current date and time is: {now}")
+
 def main():
     state = cliArguments()
+    exit_code = 0
 
     # Decide what to display based on the state
     if state == "HELP":
-        print(f"{name_project} - A simple toolbox project")
-        print("Usage: python3 main.py [options]")
-        print("--help: Show this help message")
-        print("--version: Show version information")
-        exit_code = 0
+        printProjectHelp()
     elif state == "VERSION":
-        print(f"{name_project} version {version}")
-        exit_code = 0
+        printProjectVersion()
     elif state == "INVALID":
-        print(f"Invalid option. Use --help to see available options.")
+        printInvalidOption()
         exit_code = 1
     else:
-        # Continue the program
-        print("Mini-toolbox is running...")
-        pseudo = "dlmdev-source"
-
-        print(f"Your pseudo is set to {pseudo}")
-        now = datetime.now()
-
-        print(f"Your current date and time is: {now}")
-        exit_code = 0
+        programContinue()
 
     sys.exit(exit_code)
 
