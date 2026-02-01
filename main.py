@@ -10,6 +10,9 @@ version = "1.0.0"
 
 def cliArguments():
     # Read command-line arguments and return a state
+    if len(argv) > 2:
+        return "INVALID"
+
     if len(argv) > 1:
         if argv[1] == "--help":
             return "HELP"
@@ -18,6 +21,7 @@ def cliArguments():
         else:
             return "INVALID"
     return "DEFAULT"
+
 
 def printProjectVersion():
     print(f"{name_project} version {version}")
